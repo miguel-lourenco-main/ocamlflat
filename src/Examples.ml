@@ -180,6 +180,65 @@ struct
 		words : ["Red", "Yellow", "Blue"]
 	} |}
 
+	(* ---------------- Turing Machines ---------------- *)
+
+	let tm_astar = {| {
+		kind : "turing machine",
+		description : "TM decider for a* (including empty). Scans right; accepts on blank.",
+		name : "tm_astar",
+		alphabet: ["a"],
+		states : ["Q0", "ACC"],
+		initialState : "Q0",
+		transitions : [
+			["Q0", "a", "Q0", "a", "R"],
+			["Q0", "~", "ACC", "~", "R"]
+		],
+		acceptStates : ["ACC"]
+	} |}
+
+	let tm_even_as = {| {
+		kind : "turing machine",
+		description : "TM decider for even number of a's. Accepts on blank in state Q0; rejects on blank in Q1.",
+		name : "tm_even_as",
+		alphabet: ["a"],
+		states : ["Q0", "Q1", "ACC", "REJ"],
+		initialState : "Q0",
+		transitions : [
+			["Q0", "a", "Q1", "a", "R"],
+			["Q1", "a", "Q0", "a", "R"],
+			["Q0", "~", "ACC", "~", "R"],
+			["Q1", "~", "REJ", "~", "R"]
+		],
+		acceptStates : ["ACC"]
+	} |}
+
+	let tm_unary_inc = {| {
+		kind : "turing machine",
+		description : "Unary incrementer: on input 1^n writes one more 1 at the end and halts accepting.",
+		name : "tm_unary_inc",
+		alphabet: ["1"],
+		states : ["Q0", "ACC"],
+		initialState : "Q0",
+		transitions : [
+			["Q0", "1", "Q0", "1", "R"],
+			["Q0", "~", "ACC", "1", "R"]
+		],
+		acceptStates : ["ACC"]
+	} |}
+
+	let tm_loop = {| {
+		kind : "turing machine",
+		description : "Non-halting TM (demo). Always moves right on blank; will hit step limit (did not halt).",
+		name : "tm_loop",
+		alphabet: ["a"],
+		states : ["Q0"],
+		initialState : "Q0",
+		transitions : [
+			["Q0", "~", "Q0", "~", "R"]
+		],
+		acceptStates : []
+	} |}
+
 	let cfg_simple = {| {
 			kind : "context free grammar",
 			description : "this is an example",
@@ -290,6 +349,11 @@ struct
 		("re_astar", re_astar);
 
 		("fe_colors", fe_colors);
+
+		("tm_astar", tm_astar);
+		("tm_even_as", tm_even_as);
+		("tm_unary_inc", tm_unary_inc);
+		("tm_loop", tm_loop);
 
 		("cfg_simple", cfg_simple);
 		("cfg_balanced", cfg_balanced);
