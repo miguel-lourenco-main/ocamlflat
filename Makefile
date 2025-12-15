@@ -106,6 +106,15 @@ dist: clean
 	tar cpvz $(LIB_NAME) > $(LIB_NAME).tgz
 	rm -rf $(LIB_NAME)
 
+.PHONY: deps
+deps:
+	@cd .. && opam install --deps-only . -y
+
+.PHONY: setup
+setup:
+	@cd .. && (test -d _opam || opam switch create . 4.14.1)
+	@cd .. && opam install --deps-only . -y
+
 .PHONY: git0
 git0: clean
 	git fetch
